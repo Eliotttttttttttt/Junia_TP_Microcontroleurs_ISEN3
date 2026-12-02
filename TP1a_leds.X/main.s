@@ -13,7 +13,7 @@ PSECT   code, abs
 ; Vecteur de reset =============================================================
 org     0x000
 goto init 
-   
+  
 ; Vecteur d'interruption haute priorite ========================================
 org     0x008
 goto High_ISR 
@@ -26,8 +26,11 @@ goto Low_ISR
 org 0x100   
 
 init:
-    ; Initialisation    
+    ; Initialisation 
+    bcf TRISC, 0 
+    bsf LATC, 0
     goto loop
+    
 
 loop:
     ; Boucle infinie
